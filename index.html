@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#111a18" />
+  <title>ДАЛЬШЕ — симулятор вождения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Бесконечная дорога"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <section class="topbar" aria-label="Игровая статистика">
+      <a class="brand" href="#" aria-label="Дальше"><span class="brand-mark">Д</span><span>ДАЛЬШЕ<span class="brand-sub">DRIVE THE OPEN ROAD</span></span></a>
+      <div class="session-pill"><span class="live-dot"></span><span>СВОБОДНАЯ ПОЕЗДКА</span></div>
+      <button class="icon-button" id="soundBtn" aria-label="Звук включен" title="Звук"><span id="soundIcon">♫</span></button>
+    </section>
+
+    <section class="telemetry">
+      <div class="metric speed-metric"><div class="metric-label">СКОРОСТЬ <span>KM/H</span></div><div class="speed-line"><span id="speed">000</span><span class="speed-unit">КМ/Ч</span></div><div class="speed-track"><i id="speedFill"></i></div></div>
+      <div class="metric trip-metric"><div class="metric-label">ПРОЙДЕНО</div><div class="trip-line"><span id="distance">0.00</span><span>КМ</span></div></div>
+    </section>
+
+    <div class="route-label"><span class="route-pin"></span><div><b>НИКУДА НЕ СПЕШИ</b><small>ПУТЬ ОТКРЫТ В ОБЕ СТОРОНЫ</small></div></div>
+
+    <div class="minimap" aria-label="Мини-карта">
+      <div class="map-label">МАРШРУТ <span>∞</span></div>
+      <canvas id="map" width="132" height="82"></canvas>
+      <div class="map-coords"><span>СЕЙЧАС</span><span id="mapKm">000.0</span></div>
+    </div>
+
+    <section class="bottom-hud">
+      <div class="car-info"><span class="car-class" id="carClass">GRAND TOURER</span><strong id="carName">NORTHSTAR GT</strong><span class="gear"><span id="gear">D</span><i></i> SPORT</span></div>
+      <div class="drive-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><small>УПРАВЛЕНИЕ</small></div>
+      <div class="right-controls"><button id="cameraBtn" class="small-control">КАМЕРА <kbd>C</kbd></button><button id="pauseBtn" class="pause-button" aria-label="Пауза"><span class="pause-glyph">Ⅱ</span></button></div>
+    </section>
+
+    <section class="welcome-overlay" id="welcome">
+      <div class="welcome-card">
+        <div class="eyebrow"><span></span> ДОРОГА ЗОВЁТ</div>
+        <h1>Не ищи<br>пункт назначения<span>.</span></h1>
+        <p>Только ты, открытая дорога<br>и всё время мира.</p>
+        <div class="car-picker" id="carPicker" aria-label="Выбери автомобиль"></div>
+        <button id="startBtn" class="start-button"><span>НАЧАТЬ ПОЕЗДКУ</span><b>↗</b></button>
+        <div class="welcome-footer"><span>∞</span> БЕСКОНЕЧНЫЙ МАРШРУТ <i></i> БЕЗ ОГРАНИЧЕНИЙ</div>
+      </div>
+      <div class="welcome-aside"><span>01 — 03</span><i></i><span>OPEN ROAD SERIES</span></div>
+    </section>
+
+    <section class="pause-overlay hidden" id="pauseOverlay">
+      <div class="pause-card"><div class="eyebrow"><span></span> МОМЕНТ ДЛЯ СЕБЯ</div><h2>Пауза<span>.</span></h2><p>Дорога подождёт.</p><button id="resumeBtn" class="start-button"><span>ПРОДОЛЖИТЬ</span><b>↗</b></button><button id="garageBtn" class="text-button">ВЫБРАТЬ ДРУГОЙ АВТОМОБИЛЬ</button></div>
+    </section>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
