@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f58b61" />
+    <title>Golden Hour — Skate Session</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-CXgQMc4g.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnqmAkTY.css">
+  </head>
+  <body>
+    <main id="game-root">
+      <canvas id="scene" aria-label="3D skatepark game"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <header class="topbar">
+        <div class="brand"><div class="brand-mark">✳</div><div><span class="brand-name">GOLDEN HOUR</span><span class="brand-sub">SKATE SESSION <i>•</i> DOWNTOWN PLAZA</span></div></div>
+        <div class="session-pill"><span class="live-dot"></span> FREE SKATE <span class="pill-divider"></span><span id="speed-value">0</span><small>KM/H</small></div>
+        <button id="restart" class="restart" aria-label="Restart run"><span>↻</span> RESTART</button>
+      </header>
+      <section class="scoreboard" aria-live="polite">
+        <div class="score-card"><span class="eyebrow">SESSION SCORE</span><strong id="score">000000</strong><div class="score-line"><span class="score-gem">✦</span> <span id="best-score">BEST 000000</span></div></div>
+        <div class="combo-card" id="combo-card"><div class="combo-heading"><span class="combo-icon">✳</span><span>TRICK COMBO</span><span class="combo-mult" id="multiplier">×1</span></div><div class="combo-name" id="combo-name">Find your line</div><div class="combo-meter"><span id="combo-fill"></span></div></div>
+        <div class="timer-card"><span class="eyebrow">SESSION TIME</span><strong id="timer">2:00</strong><span class="timer-sub">MAKE IT COUNT</span></div>
+      </section>
+      <div class="location-tag"><span class="location-line"></span><div><b>THE SUNSET PLAZA</b><small>LOS ANGELES, CA <span>34° 02′ N</span></small></div></div>
+      <div class="trick-pop" id="trick-pop"><span class="pop-star">✦</span><b id="pop-name">KICKFLIP</b><span id="pop-points">+ 250</span></div>
+      <div class="message" id="message"><span>LINE IT UP</span></div>
+      <div class="balance-wrap" id="balance-wrap"><div class="balance-head"><span>GRIND BALANCE</span><span id="balance-label">CENTER</span></div><div class="balance-track"><i class="balance-zone"></i><i class="balance-needle" id="balance-needle"></i></div></div>
+      <div class="controls-hint"><kbd>WASD</kbd> MOVE <span>•</span> <kbd>SPACE</kbd> OLLIE <span>•</span> <kbd>J</kbd> FLIP <span>•</span> <kbd>K</kbd> GRAB <span>•</span> <kbd>L</kbd> GRIND</div>
+      <div class="touch-controls" id="touch-controls">
+        <div class="stick-zone" id="stick-zone"><div class="stick-ring"><div class="stick-knob" id="stick-knob"><span></span></div></div><label>CARVE / PUSH</label></div>
+        <div class="action-buttons">
+          <button class="action-btn btn-grind" data-action="grind"><span class="button-glyph">〰</span><b>GRIND</b></button>
+          <button class="action-btn btn-grab" data-action="grab"><span class="button-glyph">↗</span><b>GRAB</b></button>
+          <button class="action-btn btn-flip" data-action="flip"><span class="button-glyph">⤿</span><b>FLIP</b></button>
+          <button class="action-btn btn-ollie" data-action="ollie"><span class="button-glyph">↑</span><b>OLLIE</b></button>
+        </div>
+      </div>
+      <div class="portrait-warning"><div class="rotate-icon">▱</div><b>TURN YOUR PHONE</b><span>Golden hour hits better in landscape</span></div>
+      <div class="start-screen" id="start-screen">
+        <div class="start-card"><div class="start-kicker"><span></span> YOUR SESSION STARTS NOW <span></span></div><h1>CHASE THE<br/><em>LAST LIGHT.</em></h1><p>Find your flow. Link tricks. Own the plaza.</p><div class="start-stats"><div><b>02:00</b><small>SESSION</small></div><i></i><div><b>∞</b><small>LINES TO FIND</small></div><i></i><div><b>1×</b><small>YOUR MULTIPLIER</small></div></div><button id="start-button" class="start-button"><span>DROP IN</span><b>→</b></button><div class="start-foot">BEST PLAYED WITH SOUND <span>♪</span></div></div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </main>
+  </body>
+</html>
